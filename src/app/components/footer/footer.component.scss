@@ -1,0 +1,133 @@
+:host {
+  display: block;
+}
+
+.footer {
+  background: #111713;
+  color: #c1ccc5;
+  border-top: 1px solid rgba(102, 217, 181, 0.18);
+}
+
+.footer__container {
+  width: min(1120px, calc(100% - 3rem));
+  margin-inline: auto;
+  padding: 3rem 0 1.5rem;
+}
+
+.footer__main {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem 2rem;
+  align-items: start;
+}
+
+.footer__brand {
+  display: inline-flex;
+  align-items: baseline;
+  width: fit-content;
+  text-decoration: none;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.footer__brand-name {
+  color: #f0f5f1;
+}
+
+.footer__brand-dot {
+  color: #66d9b5;
+}
+
+.footer__role {
+  margin: 0.5rem 0;
+  color: #66d9b5;
+  font-size: 0.9rem;
+}
+
+.footer__description {
+  margin: 0;
+  color: #98a69d;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.footer__navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem 1.25rem;
+}
+
+.footer__navigation a,
+.footer__social a {
+  color: #c1ccc5;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer__navigation a:hover,
+.footer__social a:hover {
+  color: #66d9b5;
+}
+
+.footer__navigation a:focus-visible,
+.footer__social a:focus-visible,
+.footer__brand:focus-visible {
+  outline: 2px solid #66d9b5;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(193, 204, 197, 0.12);
+}
+
+.footer__bottom p {
+  margin: 0;
+  color: #98a69d;
+  font-size: 0.8rem;
+}
+
+.footer__social {
+  display: flex;
+  gap: 1.25rem;
+}
+
+@media (max-width: 700px) {
+  .footer__container {
+    width: min(100% - 2rem, 1120px);
+    padding-top: 2.5rem;
+  }
+
+  .footer__main {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__navigation {
+    justify-content: flex-start;
+    margin-top: 1rem;
+    gap: 1rem;
+  }
+
+  .footer__bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__navigation a,
+  .footer__social a {
+    transition: none;
+  }
+}

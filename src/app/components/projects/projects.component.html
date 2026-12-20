@@ -1,3 +1,4 @@
+
 <section class="projects-section" id="proyectos">
   <div class="projects-inner">
 
@@ -18,6 +19,7 @@
       </p>
     </div>
 
+    <!-- PROYECTO EN DESARROLLO -->
     <article class="project-featured">
 
       <div class="project-content">
@@ -64,9 +66,16 @@
         </div>
 
         <div class="project-actions">
-          <span class="project-note">
-            En construcción
-          </span>
+          <span class="project-note">En construcción</span>
+
+          <button
+            type="button"
+            class="project-detail-button"
+            (click)="openProject(extinguisherProject)"
+          >
+            Conocer proyecto
+            <span aria-hidden="true">↗</span>
+          </button>
         </div>
       </div>
 
@@ -136,50 +145,114 @@
 
     </article>
 
-        <div class="other-projects">
+    <!-- PROYECTOS TERMINADOS -->
+    <div class="other-projects">
 
       <div class="other-projects-heading">
         <div>
           <span class="section-eyebrow">
             <span class="heading-line"></span>
-            MÁS PROYECTOS
+            PROYECTOS COMPLETADOS
           </span>
-          <h3>Otros proyectos</h3>
+          <h3>Soluciones desarrolladas</h3>
         </div>
 
         <p>
-          Otros desarrollos y ejercicios donde pongo en práctica
-          mis conocimientos.
+          Aplicaciones funcionales que demuestran mi experiencia
+          en desarrollo frontend y backend.
         </p>
       </div>
 
       <div class="other-projects-grid">
 
+        <!-- RITUAL BARBER CLUB -->
         <article class="other-project-card">
+
           <div class="other-project-top">
             <div class="other-project-icon" aria-hidden="true">
-              <span>ATM</span>
+              <span>RB</span>
             </div>
             <span class="other-project-number">02</span>
           </div>
 
-          <h4>Simulador de cajero automático</h4>
+          <span class="project-completed-status">
+            <span class="status-dot"></span>
+            Proyecto terminado
+          </span>
+
+          <h4>RITUAL Barber Club</h4>
 
           <p>
-            Proyecto para simular operaciones de un cajero automático,
-            con lógica de retiro de efectivo y gestión de denominaciones.
+            Sitio web comercial para una barbería, con catálogo
+            de servicios, galería de estilos y un asistente
+            conversacional para orientar a los visitantes.
           </p>
 
           <div class="project-tags">
-            <span>Java</span>
-            <span>Spring Boot</span>
-            <span>JPA</span>
-            <span>MySQL</span>
+            <span>Angular</span>
+            <span>TypeScript</span>
+            <span>HTML5</span>
+            <span>SCSS</span>
           </div>
 
           <div class="other-project-footer">
-            <span>Proyecto personal</span>
+            <span>Desarrollo web</span>
+
+            <button
+              type="button"
+              class="project-detail-button"
+              (click)="openProject(ritualProject)"
+            >
+              Conocer proyecto
+              <span aria-hidden="true">↗</span>
+            </button>
           </div>
+
+        </article>
+
+        <!-- GYMFLOW -->
+        <article class="other-project-card">
+
+          <div class="other-project-top">
+            <div class="other-project-icon" aria-hidden="true">
+              <span>GF</span>
+            </div>
+            <span class="other-project-number">03</span>
+          </div>
+
+          <span class="project-completed-status">
+            <span class="status-dot"></span>
+            Demo funcional
+          </span>
+
+          <h4>GymFlow</h4>
+
+          <p>
+            Sistema de administración de gimnasios que integra
+            socios, membresías, inventario, ventas y gestión
+            financiera en una sola plataforma.
+          </p>
+
+          <div class="project-tags">
+            <span>Java 21</span>
+            <span>Spring Boot</span>
+            <span>Angular</span>
+            <span>PostgreSQL</span>
+          </div>
+
+          <div class="other-project-footer">
+            <span>Aplicación full stack</span>
+
+            <button
+              type="button"
+              class="project-detail-button"
+              (click)="openProject(gymFlowProject)"
+            >
+              Conocer proyecto
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
         </article>
 
       </div>
@@ -187,3 +260,10 @@
 
   </div>
 </section>
+
+<!-- MODAL REUTILIZABLE -->
+<app-project-detail-modal
+  *ngIf="selectedProject as project"
+  [project]="project"
+  (close)="closeProjectModal()"
+></app-project-detail-modal>

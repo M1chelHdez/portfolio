@@ -6,11 +6,12 @@ import { ProfileComponent } from './components/profile/profile.component';
 import { TechnologiesComponent } from './components/technologies/technologies.component';
 import { ProjectsComponent } from './components/projects/projects.component';
 import { ContactComponent } from './components/contact/contact.component';
+import { FooterComponent } from './components/footer/footer.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [NavbarComponent, HeroComponent, SolutionsComponent, ProfileComponent, TechnologiesComponent, ProjectsComponent, ContactComponent],
+  imports: [NavbarComponent, HeroComponent, SolutionsComponent, ProfileComponent, TechnologiesComponent, ProjectsComponent, ContactComponent, FooterComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })

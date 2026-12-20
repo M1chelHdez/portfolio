@@ -1,0 +1,107 @@
+<div
+  class="modal-backdrop"
+  (click)="closeModal()"
+>
+  <section
+    class="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    (click)="$event.stopPropagation()"
+  >
+
+    <button
+      type="button"
+      class="modal-close"
+      aria-label="Cerrar detalles del proyecto"
+      (click)="closeModal()"
+    >
+      &times;
+    </button>
+
+    <div class="modal-content" *ngIf="project as item">
+
+      <div class="modal-header">
+        <span class="modal-status">
+          <span class="status-dot"></span>
+          {{ item.status }}
+        </span>
+
+        <span class="modal-eyebrow">
+          DETALLES DEL PROYECTO
+        </span>
+      </div>
+
+      <h2 id="modal-title">{{ item.title }}</h2>
+
+      <p class="modal-description">
+        {{ item.description }}
+      </p>
+
+      <div class="modal-gallery" *ngIf="item.screenshots.length">
+        <img
+          *ngFor="let screenshot of item.screenshots; let i = index"
+          [src]="screenshot"
+          [alt]="'Captura ' + (i + 1) + ' de ' + item.title"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="modal-section">
+        <h3>El problema</h3>
+        <p>{{ item.problem }}</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>La solución</h3>
+        <p>{{ item.solution }}</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>Características principales</h3>
+
+        <ul class="features-list">
+          <li *ngFor="let feature of item.features">
+            <span class="feature-marker"></span>
+            {{ feature }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <h3>Tecnologías utilizadas</h3>
+
+        <div class="project-tags">
+          <span *ngFor="let technology of item.technologies">
+            {{ technology }}
+          </span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <a
+          *ngIf="item.demoUrl"
+          class="modal-button modal-button-primary"
+          [href]="item.demoUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver demostración
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          *ngIf="item.repositoryUrl"
+          class="modal-button modal-button-secondary"
+          [href]="item.repositoryUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver código en GitHub
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+</div>
