@@ -72,7 +72,7 @@ export class ProjectsComponent {
     screenshots: ['assets/projects/ritual/home.webp',
       'assets/projects/ritual/chatbot.webp'],
     demoUrl:
-      'https://ritual-barber-studio-p7j6kjzxj-m1chelhdez.vercel.app/#inicio',
+      'https://ritual-barber-studio.vercel.app/#inicio',
     repositoryUrl:
       'https://github.com/M1chelHdez/ritual-barber-studio'
   };
